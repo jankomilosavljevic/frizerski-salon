@@ -1,14 +1,10 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
 	import Hair from '#lib/Hair.svelte';
-	import {
-		formatDuration,
-		formatPrice,
-		openingHours,
-		salon,
-		serviceCategories,
-		todayIndex
-	} from '#lib/salon.ts';
+	import { weekdays } from '#lib/dates.ts';
+	import { formatDuration, formatPrice, phoneHref, salon } from '#lib/salon.ts';
+	import type { PageProps } from './$types';
+
+	let { data }: PageProps = $props();
 
 	// Od senke do odsjaja
 	const shades = [
@@ -21,12 +17,7 @@
 	let selected = $state(0);
 	const hairVars = $derived(shades[selected].tones.map((c, i) => `--h${i}:${c}`).join(';'));
 
-	// Stranica je statična, pa se današnji dan određuje tek u pregledaču.
-	let today = $state(-1);
-	onMount(() => {
-		today = todayIndex();
-	});
-	const todayHours = $derived(openingHours[today]);
+	const todayHours = $derived(data.closedToday ? null : data.openingHours[data.today]);
 
 	const steps = [
 		{ title: 'Izaberite uslugu', text: 'Uz svaku uslugu odmah vidite cenu i koliko traje.' },
@@ -76,14 +67,14 @@
 	<div class="wrap">
 		<h2>Usluge i cene</h2>
 		<div class="categories">
-			{#each serviceCategories as category (category.id)}
+			{#each data.categories as category (category.id)}
 				<article>
 					<h3>{category.name}</h3>
 					<p>{category.description}</p>
 					<ul>
 						{#each category.services as service (service.id)}
 							<li>
-								<span class="service">{service.name}</span>
+								<a class="service" href="/zakazivanje?usluga={service.id}">{service.name}</a>
 								<span class="price">{formatPrice(service)}</span>
 								<span class="duration">{formatDuration(service.durationMin)}</span>
 							</li>
@@ -115,20 +106,18 @@
 		<div>
 			<h2>Dođite kod nas</h2>
 			<p class="address">{salon.address}</p>
-			<a class="phone" href="tel:{salon.phone.replaceAll(' ', '')}">{salon.phone}</a>
-			{#if todayHours}
-				<p>
-					{todayHours.open
-						? `Danas radimo od ${todayHours.open} do ${todayHours.close}.`
-						: 'Danas ne radimo, ali termin možete da zakažete onlajn.'}
-				</p>
-			{/if}
+			<a class="phone" href={phoneHref}>{salon.phone}</a>
+			<p>
+				{todayHours
+					? `Danas radimo od ${todayHours.open} do ${todayHours.close}.`
+					: 'Danas ne radimo, ali termin možete da zakažete onlajn.'}
+			</p>
 		</div>
 		<dl aria-label="Radno vreme">
-			{#each openingHours as hours, i (hours.day)}
-				<div class={{ today: i === today }}>
-					<dt>{hours.day}</dt>
-					<dd>{hours.open ? `${hours.open} – ${hours.close}` : 'Ne radimo'}</dd>
+			{#each data.openingHours as hours, i (i)}
+				<div class={{ today: i === data.today }}>
+					<dt>{weekdays[i]}</dt>
+					<dd>{hours ? `${hours.open} – ${hours.close}` : 'Ne radimo'}</dd>
 				</div>
 			{/each}
 		</dl>
@@ -239,6 +228,13 @@
 	.price {
 		font-size: 18px;
 		font-weight: 600;
+	}
+	.service {
+		text-decoration: none;
+	}
+	.service:hover {
+		text-decoration: underline;
+		text-underline-offset: 5px;
 	}
 	.price {
 		font-variant-numeric: tabular-nums;
