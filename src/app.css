@@ -1,0 +1,112 @@
+:root {
+	color-scheme: light;
+	--pink: #f7c8cf;
+	--pink-pale: #fdeef0;
+	--wine: #430a22;
+	--wine-soft: #74394f;
+	--red: #c8102e;
+	--red-dark: #a00b23;
+	--line: #ecccd3;
+	--display: 'Bodoni Moda Variable', 'Bodoni 72', Didot, 'Times New Roman', serif;
+	--body: 'Figtree Variable', system-ui, sans-serif;
+	--gutter: max(5vw, 18px);
+}
+
+* {
+	box-sizing: border-box;
+	min-width: 0;
+}
+
+html {
+	scroll-behavior: smooth;
+	scroll-padding-top: 84px;
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	background: #fff;
+	color: var(--wine);
+	font: 17px/1.55 var(--body);
+	overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd {
+	margin: 0;
+	padding: 0;
+}
+
+ul,
+ol {
+	list-style: none;
+}
+
+h1,
+h2,
+h3 {
+	font-family: var(--display);
+	font-weight: 500;
+	line-height: 1.05;
+	letter-spacing: -0.015em;
+	text-wrap: balance;
+}
+
+h2 {
+	font-size: clamp(34px, 4.6vw, 60px);
+}
+
+a {
+	color: inherit;
+}
+
+:focus-visible {
+	outline: 3px solid var(--red);
+	outline-offset: 3px;
+	border-radius: 4px;
+}
+
+.wrap {
+	max-width: 1240px;
+	margin-inline: auto;
+}
+
+.band {
+	padding: clamp(64px, 9vw, 128px) var(--gutter);
+}
+
+.button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 54px;
+	padding: 0 30px;
+	border-radius: 999px;
+	background: var(--red);
+	color: #fff;
+	font-weight: 600;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: background 0.2s;
+}
+
+.button:hover {
+	background: var(--red-dark);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+	*,
+	*::before,
+	*::after {
+		transition: none !important;
+	}
+}
