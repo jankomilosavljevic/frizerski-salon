@@ -2,11 +2,15 @@
 	import '@fontsource-variable/bodoni-moda';
 	import '@fontsource-variable/figtree';
 	import '../app.css';
+	import { page } from '$app/state';
 	import favicon from '#lib/assets/favicon.svg';
 	import { salon } from '#lib/salon.ts';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
+
+	// Admin panel ima svoje zaglavlje
+	const isAdmin = $derived(page.route.id?.startsWith('/admin') ?? false);
 </script>
 
 <svelte:head>
@@ -14,30 +18,34 @@
 	<meta name="theme-color" content="#ffffff" />
 </svelte:head>
 
-<header>
-	<div class="wrap">
-		<a class="name" href="/">{salon.name}</a>
-		<nav aria-label="Glavna navigacija">
-			<a href="/#usluge">Usluge i cene</a>
-			<a href="/#zakazivanje">Kako se zakazuje</a>
-			<a href="/#kontakt">Kontakt</a>
-		</nav>
-		<a class="button" href="/zakazivanje">Zakažite</a>
-	</div>
-</header>
+{#if !isAdmin}
+	<header>
+		<div class="wrap">
+			<a class="name" href="/">{salon.name}</a>
+			<nav aria-label="Glavna navigacija">
+				<a href="/#usluge">Usluge i cene</a>
+				<a href="/#zakazivanje">Kako se zakazuje</a>
+				<a href="/#kontakt">Kontakt</a>
+			</nav>
+			<a class="button" href="/zakazivanje">Zakažite</a>
+		</div>
+	</header>
+{/if}
 
 <main>{@render children()}</main>
 
-<footer>
-	<div class="wrap">
-		<p>{salon.name}</p>
-		<nav aria-label="Navigacija u podnožju">
-			<a href="/#usluge">Usluge i cene</a>
-			<a href="/#kontakt">Kontakt</a>
-			<a href="/zakazivanje">Zakazivanje</a>
-		</nav>
-	</div>
-</footer>
+{#if !isAdmin}
+	<footer>
+		<div class="wrap">
+			<p>{salon.name}</p>
+			<nav aria-label="Navigacija u podnožju">
+				<a href="/#usluge">Usluge i cene</a>
+				<a href="/#kontakt">Kontakt</a>
+				<a href="/zakazivanje">Zakazivanje</a>
+			</nav>
+		</div>
+	</footer>
+{/if}
 
 <style>
 	header {

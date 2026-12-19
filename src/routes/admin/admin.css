@@ -1,0 +1,88 @@
+.admin {
+	max-width: 960px;
+	margin-inline: auto;
+	padding: 32px var(--gutter) 80px;
+}
+
+.admin h1 {
+	font-size: clamp(34px, 5vw, 52px);
+}
+
+.admin h2 {
+	margin-top: 44px;
+	font-size: clamp(24px, 3vw, 30px);
+}
+
+.admin input:not([type='checkbox']),
+.admin select {
+	width: 100%;
+	min-height: 46px;
+	padding: 0 14px;
+	border: 1px solid #a9808e;
+	border-radius: 12px;
+	background: #fff;
+	color: inherit;
+	font: inherit;
+}
+
+.admin input[type='checkbox'] {
+	width: 20px;
+	height: 20px;
+	margin: 0;
+	accent-color: var(--wine);
+}
+
+.admin .field {
+	display: grid;
+	gap: 4px;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.admin .check {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 46px;
+}
+
+.admin button {
+	border: 0;
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.admin .button {
+	min-height: 46px;
+	padding: 0 24px;
+}
+
+.admin .quiet {
+	display: inline-flex;
+	align-items: center;
+	min-height: 46px;
+	padding: 0 20px;
+	border-radius: 999px;
+	background: var(--pink-pale);
+	color: var(--wine);
+	font-weight: 600;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.admin .quiet:hover {
+	background: var(--pink);
+}
+
+.admin .message {
+	margin-top: 16px;
+	padding: 12px 18px;
+	border-radius: 12px;
+	background: var(--pink-pale);
+	font-weight: 600;
+}
+
+.admin .message.bad {
+	color: var(--red-dark);
+}
